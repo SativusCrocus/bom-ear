@@ -206,7 +206,7 @@ Official reference points: [US EAR](https://www.bis.gov/regulations/ear) · [15 
 
 ## License
 
-The supplied project's `pyproject.toml` declares Apache-2.0. A standalone license file was not present in the reviewed source archive; confirm and include the complete license text when publishing the source.
+Distributed under the [Apache License 2.0](LICENSE), consistent with the source snapshot's declared license. See [SECURITY.md](SECURITY.md) for vulnerability reporting and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
 
 ---
 
