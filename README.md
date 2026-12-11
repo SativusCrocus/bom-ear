@@ -1,22 +1,17 @@
 <div align="center">
 
-# BOM-EAR
+<img src="docs/assets/banner.svg" alt="BOM-EAR — export-control classification intelligence" width="100%">
 
-### Export-control classification intelligence for hardware engineering
+**A local-first evidence compiler for hardware engineering and export-compliance review.**
 
-**Turn a bill of materials into reviewable, traceable export-control evidence.**
+`PYTHON 3.10+` · `CLI` · `OFFLINE-CAPABLE` · `SOURCE SNAPSHOT 1.0.0`
 
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![CLI](https://img.shields.io/badge/Interface-CLI-20232A)
-![Local first](https://img.shields.io/badge/Architecture-Local--first-087F8C)
-![Version](https://img.shields.io/badge/Source%20snapshot-1.0.0-475569)
-
-[Overview](#overview) · [Architecture](#architecture) · [Quick start](#quick-start) · [Outputs](#generated-artifacts) · [Security](#security-and-data-handling) · [Limitations](#scope-and-limitations)
+[Overview](#overview) · [Architecture](#architecture) · [Quick start](#quick-start) · [Outputs](#generated-artifacts) · [Security](#security-and-data-handling) · [Technical reference](docs/ARCHITECTURE.md)
 
 </div>
 
 > [!NOTE]
-> **Repository status:** This is the initial documentation commit. The v1.0.0 source snapshot has been reviewed locally, but the application source has not yet been published to this repository. The commands and architecture below describe that snapshot; run them from the source checkout once available.
+> **Repository status:** Documentation and architecture are published. The v1.0.0 application source has been reviewed locally but is not yet published here. Commands below apply to that source snapshot, not the documentation-only checkout.
 
 ## Overview
 
@@ -41,28 +36,25 @@ BOM-EAR is not an export authorization service, a legal opinion, or a replacemen
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    A["KiCad / Altium BOM CSV"] --> C["Parse and normalize"]
-    B["Export context YAML"] --> J{"Jurisdiction gate"}
-    J -->|"Military intent flagged"| H["Halt for specialist review"]
-    J -->|"Continue"| C
-    C --> D["DNP audit and OPN validation"]
-    D --> E["Component resolution"]
-    R["Curated silicon registry"] --> E
-    S["Local SQLite cache"] --> E
-    T["Optional DigiKey API v4"] --> E
-    E --> F["Deterministic rules engine"]
-    B --> F
-    F --> G["Component and assembly findings"]
-    G --> I["Evidence exporter"]
-    I --> L["JSON audit lockfile"]
-    I --> M["CM declaration CSV"]
-    I --> N["Encryption reporting CSV"]
-    G --> O["Human review / CLI exit status"]
-```
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="Animated system architecture: jurisdiction gate, BOM normalization, component resolution, rules evaluation, evidence exporter and exit statuses" width="100%">
+</p>
 
-The deterministic evaluation stage operates on resolved specifications and the supplied context. Live distributor data is optional and may change over time. The application records selected source provenance and ruleset identifiers to support subsequent review.
+### Component intelligence — lookup precedence
+
+<p align="center">
+  <img src="docs/assets/resolution.svg" alt="Animated component resolution: passive sieve, curated registry, SQLite cache, optional DigiKey and unresolved fallback" width="100%">
+</p>
+
+The diagrams represent the implemented source flow, not live execution. Animation is progressive enhancement; labels and paths remain readable without motion. See the **[architecture reference](docs/ARCHITECTURE.md)** for the module-level data contracts, sequence diagram, lockfile validation and trust boundaries.
+
+| Layer | Responsibility |
+| --- | --- |
+| Intake | Validate board context, normalize BOM, retain DNP audit, hash input |
+| Intelligence | Resolve parts locally first; optionally enrich via DigiKey |
+| Evaluation | Implemented part-level rules, assembly escalation and review flags |
+| Evidence | Write JSON and CSV review materials with provenance metadata |
+| Decision | Surface human review and jurisdiction halts; never authorize export |
 
 ## Quick start
 
@@ -141,7 +133,7 @@ Early validation failures may prevent artifacts from being generated. Code `1` f
 
 BOM-EAR supports bring-your-own-key (BYOK) DigiKey API v4 enrichment. Credentials are supplied through environment variables, rather than committed to source.
 
-For Bash or Zsh, enter credentials without placing the secret in your command history:
+For Bash, enter credentials without placing the secret in your command history:
 
 ```bash
 read -r -p "DigiKey client ID: " DIGIKEY_CLIENT_ID
