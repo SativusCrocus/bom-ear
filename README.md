@@ -11,7 +11,13 @@
 </div>
 
 > [!NOTE]
-> **Repository status:** Documentation and architecture are published. The v1.0.0 application source has been reviewed locally but is not yet published here. Commands below apply to that source snapshot, not the documentation-only checkout.
+> **Repository status:** Documentation, architecture and frontend are published. The v1.0.0 application source has been reviewed locally but is not yet published here. Commands below apply to that source snapshot, not the documentation-only checkout.
+
+## Web workspace
+
+The [Evidence Workspace](web/index.html) introduces a dependency-free responsive interface, dark/light themes, animated signal artwork, CSV intake, explicit context confirmation, component filtering, draft evidence downloads and separate Stripe checkout handling.
+
+The HTML is published here; it requires the FastAPI backend from the reviewed source package. Opening it without that backend shows an inert static preview, not simulated classifications. See [web setup and limitations](web/README.md).
 
 ## Overview
 
